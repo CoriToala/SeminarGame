@@ -34,6 +34,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8261294545410819084
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -49,6 +50,11 @@ SpriteRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -70,9 +76,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -920973261
   m_SortingLayer: 3
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 905032776, guid: 62bd8915ac8e9fd47a40e65dfa228e96, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -82,7 +90,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &5195000507491641774
 GameObject:
@@ -136,7 +143,9 @@ MonoBehaviour:
   bodyCollider: {fileID: 7560781606123908577}
   battleHandler: {fileID: 0}
   attackRadius: {fileID: 4925178978350876496}
-  speed: 2
+  speed: 3
+  mySprite: {fileID: 905032776, guid: 62bd8915ac8e9fd47a40e65dfa228e96, type: 3}
+  myClip: {fileID: 32900000, guid: fc657f70b5128f842a18e7ee328d3e20, type: 3}
 --- !u!114 &2302601906453751922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,16 +159,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   unitName: Dingle
-  uniqueMessage: You thought you could escape me? Fool.
-  Body: {fileID: 0}
+  uniqueMessage: You thought you could escape me? How foolish.
   blessings:
   - {fileID: 297404091906854433, guid: 0dd3306c1fa36ba4baef9ace21c8c973, type: 3}
+  - {fileID: 7249640899051422093, guid: 914bf80cdd2517747b2ed4c6b8ad03a7, type: 3}
   unitLevel: 2
-  maxHP: 30
-  currentHP: 30
+  maxHP: 100
+  currentHP: 100
   maxPP: 0
   currentPP: 0
-  mySprite: {fileID: 905032776, guid: 62bd8915ac8e9fd47a40e65dfa228e96, type: 3}
   randomAttack: 0
 --- !u!61 &7560781606123908577
 BoxCollider2D:
@@ -169,6 +177,7 @@ BoxCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5195000507491641774}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -192,7 +201,8 @@ BoxCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 0
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: -0.06314319, y: 0.11626744}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -203,7 +213,6 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  serializedVersion: 2
   m_Size: {x: 1.6217176, y: 1.9358602}
   m_EdgeRadius: 0
 --- !u!58 &4925178978350876496
@@ -214,6 +223,7 @@ CircleCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5195000507491641774}
   m_Enabled: 1
+  serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -237,7 +247,7 @@ CircleCollider2D:
     m_Bits: 4294967295
   m_IsTrigger: 1
   m_UsedByEffector: 0
-  m_UsedByComposite: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
   m_Radius: 5

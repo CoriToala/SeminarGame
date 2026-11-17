@@ -141,3 +141,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::characterData
   who: Finneon
+  unit: {fileID: 8070587165408288145, guid: 6e37eed70d7d0134aa91916cf21d71e0, type: 3}
+  myObject: {fileID: 6075080185901104312}

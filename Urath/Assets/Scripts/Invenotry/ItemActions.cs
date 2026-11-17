@@ -2,11 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class ItemActions : MonoBehaviour
 {
     [SerializeField] GameObject myActions;
-    [SerializeField] GameObject inventories;
+    [SerializeField] Transform inventoriesPanel;
+    [SerializeField] Button inventoryButton;
+    int myInventory;
+
     private bool actionsUp;
     inventoryController inventoryHandler;
     [SerializeField] TabController tabManager;
@@ -17,19 +21,47 @@ public class ItemActions : MonoBehaviour
 
     void Start()
     {
+        foreach(Transform child in inventoriesPanel)
+        {
+            Destroy(child.gameObject);
+        }
+
         myActions.SetActive(false);
         inventoryHandler = FindAnyObjectByType<inventoryController>();
         battleHandler = FindAnyObjectByType<BattleManager>();
         tabManager = Object.FindAnyObjectByType<TabController>();
         itemPrefab = GetComponent<Item>();
-        inventories.SetActive(false);
+        inventoriesPanel.gameObject.SetActive(false);
         if(equippedItem != null){
             equippedItem.enabled = false;
+        }
+
+        Transform myInv = transform.parent?.parent;
+        myInventory = myInv.GetSiblingIndex();
+
+        Transform inventoryParent = myInv.parent;
+        //print("Name of my inventory is " + myInv.gameObject.name);
+        //print("Inv par " + inventoryParent.gameObject.name);
+        int numberOfInvs = inventoryParent.childCount;
+
+        for(int i = 0; i < numberOfInvs; i++){
+            Button btn = Instantiate(inventoryButton, inventoriesPanel);
+            //Make every inventory button
+
+            Transform obj = inventoryParent.GetChild(i);
+            TextMeshProUGUI buttonText = btn.GetComponentInChildren<TextMeshProUGUI>();
+            buttonText.text = obj.gameObject.name;
+            //update btn text to match the inventories name
+
+            //btn.onClick.AddListener(() => GiveTo(i));
         }
     }
 
     public void ShowActions()
     {
+        Transform myBtn = inventoriesPanel.GetChild(myInventory);
+        Destroy(myBtn.gameObject);
+
         if(actionsUp)
         {
             myActions.SetActive(false);
@@ -43,19 +75,18 @@ public class ItemActions : MonoBehaviour
 
     public void OnGive()
     {
-        inventories.SetActive(true);
-        //seperate menu pops up of character inventoriess
-
-        //Clicking on an inventory relates to a characters inventory
-        //if there is an avaible slot 
-        //use chest script as a reference
+        inventoriesPanel.gameObject.SetActive(true);
+            //instantiate buttons based on the number of siblings in a parent object 
     }
 
-    public void GiveTo(int position)
+    public void GiveTo(string btnName)
     {
         //get an int based on who clicked (could use sibling index +1)
-        Debug.Log(position.ToString());
-        bool itemAdded = inventoryHandler.TransferItem(this.gameObject, position);
+        //Debug.Log(position.ToString());
+
+        //With string go through tabNames
+        //get index of 
+        bool itemAdded = inventoryHandler.TransferItem(this.gameObject, btnName);
                 
             if(itemAdded)
             {
@@ -65,7 +96,7 @@ public class ItemActions : MonoBehaviour
 
                 Destroy(this.gameObject);
             }
-        inventories.SetActive(false);
+        inventoriesPanel.gameObject.SetActive(false);
     }
 
     public void OnDrop()

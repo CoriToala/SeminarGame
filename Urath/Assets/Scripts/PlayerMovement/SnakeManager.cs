@@ -9,13 +9,22 @@ public class SnakeManager : MonoBehaviour
     public Vector3 startingPosition;
     //[SerializeField] public List<GameObject> characterModels = new List<GameObject>();
     
+    bool upToDate = false;
     float countUp = 0;
 
     List<GameObject> snakeBody = new List<GameObject>();
 
+    public void Begin()
+    {
+        upToDate = true;
+    }
+
     // Update is called once per frame
     void Update()
     {
+        if (!upToDate)
+            return;
+        
         if (bodyParts.Count > 0){
             CreateBodyParts();
         }

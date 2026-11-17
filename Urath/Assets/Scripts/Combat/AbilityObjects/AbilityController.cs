@@ -5,24 +5,24 @@ using UnityEngine;
 public class AbilityController : MonoBehaviour
 {
     private AbilityDictionary abilityDictionary;
-    private StatsManager statHandler;
-    [SerializeField] private GameObject[] characterUnits;
+    private StatsManager statsHandler;
+    //[SerializeField] private GameObject[] characterUnits;
 
     void Start()
     {
         abilityDictionary = Object.FindAnyObjectByType<AbilityDictionary>();
-        statHandler = Object.FindAnyObjectByType<StatsManager>();
+        statsHandler = Object.FindAnyObjectByType<StatsManager>();
     }
 
-    public List<AbilitySaveData> SaveAbilities()
+    public List<AbilitySaveData> SaveAbilities(int partySize)
     {
         List<AbilitySaveData> abilData = new List<AbilitySaveData>();
         
             //need to go through each inventory
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < partySize; i++)
             {
-                if (characterUnits[i] != null){
-                    Unit unit = characterUnits[i].GetComponent<Unit>();
+                if (statsHandler.characterUnits[i] != null){
+                    CharacterUnit unit = statsHandler.characterUnits[i];
                     foreach(GameObject ability in unit.blessings)
                     {
                         Abilities abil = ability.GetComponent<Abilities>();
@@ -48,9 +48,9 @@ public class AbilityController : MonoBehaviour
 
     public void SetAbilityItems(List<AbilitySaveData> abilityData)
     {
-        foreach (GameObject obj in characterUnits)
+        foreach (CharacterUnit unit in statsHandler.characterUnits)
         {
-           Unit unit = obj.GetComponent<Unit>();
+           //Unit unit = obj.GetComponent<Unit>();
            unit.blessings.Clear();
            //Debug.Log("Cleared");
         }
@@ -71,12 +71,12 @@ public class AbilityController : MonoBehaviour
     {
         //StartCoroutine(Wait());
             //print("Updated spells for " + data.whosSpell.ToString());
-            GameObject who = characterUnits[data.whosSpell];
+            CharacterUnit unit = statsHandler.characterUnits[data.whosSpell];
             GameObject abilityPrefab = abilityDictionary.GetAbilityPrefab(data.abilityID);
             if(abilityPrefab != null)
             {
                 //Debug.Log("Updated spells for " + data.whosSpell.ToString());
-                Unit unit = who.GetComponent<Unit>();
+                
                 unit.blessings.Add(abilityPrefab);
             }
     }

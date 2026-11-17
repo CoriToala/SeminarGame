@@ -13,6 +13,7 @@ public class SaveData
     public int partySize;
 
     public List<ChestSaveData> chestSaveData;
+    public List<UnitData> characterUnitData;
 }
 
 [System.Serializable]
@@ -20,4 +21,18 @@ public class ChestSaveData
 {
     public string chestID;
     public bool isOpened;
+}
+
+[System.Serializable]
+public class UnitData
+{
+    public int Level;
+
+    public int characterID;
+
+    public int MaxPP;
+    public int CurrentPP;
+    
+    public int MaxHP;
+    public int CurrentHP;
 }

@@ -14,7 +14,6 @@ public class Unit : MonoBehaviour
     public int currentHP;
     public int maxPP;
     public int currentPP;
-    public Sprite mySprite;
 
     public int randomAttack;
 
@@ -28,7 +27,7 @@ public class Unit : MonoBehaviour
             currentHP = maxHP;
         }
         
-        battleHandler = UnityEngine.Object.FindAnyObjectByType<BattleManager>();
+        //battleHandler = UnityEngine.Object.FindAnyObjectByType<BattleManager>();
     }
 
     public void ResetRandom()

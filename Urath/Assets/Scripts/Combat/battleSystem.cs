@@ -9,24 +9,32 @@ public class battleSystem : MonoBehaviour
     
     Unit enemyUnit;
 
-    int turnNumber;
+    public int turnNumber;
     public int random = 0;
 
     [SerializeField] BattleManager battleHandler;
 
-    //[Header("Who Died")]
-    //int allDead = 0;
-    //bool migiDead = false;
-    //bool gracieDead = false;
-    //bool finneonDead = false;
-    //bool jordanDead = false;
-    //bool bofiDead = false;
-    //player unit should not be shown on screen but it will contain data like health and other aspects 
-    //there will need to be one per character
-
     void Start()
     {
         battleHandler = Object.FindAnyObjectByType<BattleManager>();
+    }
+
+    public static battleSystem Instance { get; private set; }
+    
+    private void Awake()
+    {
+        // Check if an instance already exists in the scene
+        if (Instance != null && Instance != this)
+        {
+            // If a duplicate is found, destroy this object and exit
+            Destroy(gameObject);
+            return;
+        }
+
+        // Assign this object as the definitive instance
+        Instance = this;
+        
+        DontDestroyOnLoad(gameObject);
     }
 
     public void EnemyTurn(Unit unit)
@@ -36,7 +44,7 @@ public class battleSystem : MonoBehaviour
         int attackDamage = unit.ChosenAttack();
 
         if(random == 0){
-            random = Random.Range(1, 6);
+            random = Random.Range(1, turnNumber + 1);
             Debug.Log("Enemy Controller Picked a Random Attack");
             battleHandler.EnemyAttacked(attackDamage, name, random);
             unit.ResetRandom();

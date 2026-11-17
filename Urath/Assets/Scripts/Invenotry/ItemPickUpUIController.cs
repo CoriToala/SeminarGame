@@ -15,7 +15,7 @@ public class ItemPickUpUIController : MonoBehaviour
     [SerializeField] GameObject btns;
     GameObject newAbility;
     GameObject itemAbility;
-    Unit person;
+    CharacterUnit person;
     BattleManager battleHandler;
 
     private bool isTyping;
@@ -37,13 +37,23 @@ public class ItemPickUpUIController : MonoBehaviour
                 Destroy(gameObject);
             }
         }
-        dialogueHandler = DialogueController.Instance;
+        //dialogueHandler = DialogueController.Instance;
     }
 
     private void Start()
     {
         btns.SetActive(false);
         battleHandler = Object.FindAnyObjectByType<BattleManager>();
+    }
+
+    public void SavingGame()
+    {
+        dialogueHandler.ShowDialogueUI(true);
+        PauseController.SetPause(true);
+
+        string saving = "Game saved, go rest explorer or continue without fear.";
+
+        StartCoroutine(TypeLine(saving));
     }
 
     public void ShowItemPickUp(string itemName)
@@ -79,7 +89,7 @@ public class ItemPickUpUIController : MonoBehaviour
         PauseController.SetPause(false);
     }
 
-    public void displayAbilities(GameObject ability, List<string> names, GameObject item, Unit unit)
+    public void displayAbilities(GameObject ability, List<string> names, GameObject item, CharacterUnit unit)
     {
         newAbility = ability;
         itemAbility = item;

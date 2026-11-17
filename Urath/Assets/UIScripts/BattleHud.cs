@@ -17,7 +17,7 @@ public class BattleHud : MonoBehaviour
         ppValue.text = string.Empty;
     }
 
-    public void SetHUD(Unit unit)
+    public void SetHUD(CharacterUnit unit)
     {
         nameText.text = unit.unitName;
         healthValue.text = unit.currentHP.ToString();

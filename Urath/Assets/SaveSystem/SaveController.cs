@@ -14,6 +14,7 @@ public class SaveController : MonoBehaviour
     SnakeManager spawnController;
 
     private Chest[] chests;
+    private CharacterUnit[] units;
 
     void Start()
     {
@@ -21,6 +22,11 @@ public class SaveController : MonoBehaviour
         
         InitializeComponents();
         LoadGame();
+    }
+
+    private void GetUnits()
+    {
+        units = Object.FindObjectsByType<CharacterUnit>(FindObjectsSortMode.None);
     }
 
     private void  InitializeComponents()
@@ -39,12 +45,13 @@ public class SaveController : MonoBehaviour
         SaveData saveData = new SaveData
         {
             playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position,
+            partySize = characterController.GetPartySize(),
             mapBoundary = Object.FindAnyObjectByType<CinemachineConfiner>().m_BoundingShape2D.gameObject.name,
             inventorySaveData = inventoryController.GetInventoryItems(),
-            abilitySaveData = abilityController.SaveAbilities(),
-            partySize = characterController.GetPartySize(),
+            abilitySaveData = abilityController.SaveAbilities(characterController.GetPartySize()),
             characterSaveData = characterController.GetCharacterData(),
             chestSaveData = GetChestsState(),
+            characterUnitData = GetCharacterUnitData(),
             //HowManyPlayers
         };
 
@@ -64,6 +71,29 @@ public class SaveController : MonoBehaviour
         return chestStates;
     }
 
+    private List<UnitData> GetCharacterUnitData()
+    {
+        List<UnitData> characterStatData = new List<UnitData>();
+        GetUnits();
+
+        foreach(CharacterUnit characters in units){
+            UnitData characterUnitData = new UnitData{
+                MaxPP = characters.maxPP,
+                CurrentPP = characters.currentPP,
+
+                Level = characters.currentLevel,
+
+                MaxHP = characters.maxHP,
+                CurrentHP = characters.currentHP,
+
+                characterID = characters.ID,
+            };
+            characterStatData.Add(characterUnitData);
+        }
+        return characterStatData;
+        
+    }
+
     public void LoadGame()
     {
         if(File.Exists(saveLocation))
@@ -75,24 +105,49 @@ public class SaveController : MonoBehaviour
 
             Object.FindAnyObjectByType<CinemachineConfiner>().m_BoundingShape2D = GameObject.Find(saveData.mapBoundary).GetComponent<PolygonCollider2D>();
             
-            inventoryController.SetInventoryNumber(saveData.partySize);
+            bool ready = inventoryController.MakeInventories(saveData.partySize, saveData.characterSaveData);
             //print("Number of Inventories Set");
-            inventoryController.SetInventoryItems(saveData.inventorySaveData);
+            if(ready){
+                inventoryController.SetInventoryItems(saveData.inventorySaveData);
+            }
             //print("Items in Inventory Sent");
-            characterController.SendCharactrModels(saveData.partySize, saveData.characterSaveData); //Spawn in currently unlocked characters
             spawnController.startingPosition = saveData.playerPosition;
+            characterController.SendCharactrModels(saveData.partySize, saveData.characterSaveData); //Spawn in currently unlocked characters
+            characterController.SendCharacterUnits(saveData.characterSaveData);
 
             abilityController.SetAbilityItems(saveData.abilitySaveData);
-           // GameObject.FindGameObjectWithTag("Player").transform.position = saveData.playerPosition;
 
             LoadChestStates(saveData.chestSaveData);
+            LoadCharacterData(saveData.characterUnitData);
         }
         else
         {
-            print("No Current Save");
+           // print("No Current Save");
             SaveGame();
-            inventoryController.SetInventoryNumber(1);
+            inventoryController.MakeInventories(1, new List<CharacterSaveData>());
             inventoryController.SetInventoryItems(new List<InventorySaveData>());
+        }
+    }
+
+    private void LoadCharacterData(List<UnitData> characterStats)
+    {
+        GetUnits();
+
+       // print("Method Activated");
+
+        foreach(CharacterUnit unit in units){
+            UnitData characterData = characterStats.FirstOrDefault(c => c.characterID == unit.ID);
+
+            if(characterData != null){
+
+                unit.currentLevel = characterData.Level;
+                
+                unit.maxHP = characterData.MaxHP;
+                unit.currentHP = characterData.CurrentHP;
+
+                unit.maxPP = characterData.MaxPP;
+                unit.currentPP = characterData.CurrentPP;
+            }
         }
     }
 

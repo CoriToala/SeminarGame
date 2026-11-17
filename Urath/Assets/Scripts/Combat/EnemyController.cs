@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Video;
 
 
 public class EnemyController : MonoBehaviour
@@ -12,21 +13,21 @@ public class EnemyController : MonoBehaviour
     private Transform target;
     [SerializeField] private float speed = 5f;
     private bool hitTarget = false;
+
+    public Sprite mySprite;
+    public VideoClip myClip;
     
 
     void Start()
     {
-        stats = GetComponent<Unit>();
+        stats = GetComponentInChildren<Unit>();
         Collider2D bodyCollider = GetComponent<Collider2D>();
         //Spawn in at a preselected point
 
         battleHandler = Object.FindAnyObjectByType<BattleManager>();
     }
 
-    public void enemyDied()
-    {
-        Destroy(this.gameObject);
-    }
+
     // Update is called once per frame
     void Update()
     {
@@ -59,8 +60,11 @@ public class EnemyController : MonoBehaviour
         if(other.gameObject.CompareTag("Player"))
         { 
            // Debug.Log("Detected PLayer");
-            battleHandler.StartBattle(stats);
+            battleHandler.StartBattle(stats, mySprite, myClip);
+            Destroy(this.gameObject);
+
             hitTarget = true;
+
         }
     }
 }

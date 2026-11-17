@@ -34,19 +34,26 @@ public class inventoryController : MonoBehaviour
         // }
     }
 
-    public bool TransferItem(GameObject item, int inventory)
+    public bool TransferItem(GameObject item, string objName)
     {
-        foreach(Transform slotTransform in characterInventorys[inventory].transform) //auto adds to Migi inventory
-        {
-            inventorySlot slot = slotTransform.GetComponent<inventorySlot>();
-            if (slot != null && slot.currentItem == null)
-            {
-                GameObject newItem = Instantiate(item, slotTransform);
-                newItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
-                slot.currentItem = newItem;
-                return true;
+        //change inventory to string 
+        foreach (GameObject obj in characterInventorys){
+            if(obj != null && obj.name == objName){
+                GameObject selectedInv = obj;
+                    foreach(Transform slotTransform in selectedInv.transform) //auto adds to Migi inventory
+                {
+                    inventorySlot slot = slotTransform.GetComponent<inventorySlot>();
+                    if (slot != null && slot.currentItem == null)
+                    {
+                        GameObject newItem = Instantiate(item, slotTransform);
+                        newItem.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                        slot.currentItem = newItem;
+                        return true;
+                    }
+                }
             }
         }
+
         Debug.Log("Inventory is full");
         return false; 
     }
@@ -92,35 +99,35 @@ public class inventoryController : MonoBehaviour
         }
     }
 
-    public void SetInventoryNumber(int size)
-    {
-        if(inventoryParent.childCount != size){
-            //int children = inventory 
-            while(transform.childCount < 0 )
-            {
-                Destroy(inventoryParent.GetChild(1).gameObject);
-                //print("Destoried extra children");
-            }
-            MakeInventories(size);
-        }
-    }
-
-    void MakeInventories(int howMany)
+    public bool MakeInventories(int howMany, List<CharacterSaveData> character)
     {
         //print(howMany.ToString());
-        for (int i = 1; i < howMany; i++)
+        int i; 
+        for (i = 0; i < howMany; i++)
             {
+                //print(i.ToString() + " " + character[i].who);
+                //Attach to character invenotries parent obj
                 GameObject inv = Instantiate(inventoryPrefab, inventoryParent);
-                //print("Made new inventory");
                 characterInventorys.Add(inv);
                 tabManager.pages.Add(inv); //add the game object to the tab manager
+                inv.name = character[i].who;
                 //print("added it to both tab manager and character inventories list");
             }
-        tabManager.updateTabs();
+        if (i == howMany){
+                    tabManager.updateTabs();
+                    //print("Returned True");
+                    return true;
+                    //tabManager.updateTabNames();
+                }
+        else{
+            print("Return False");
+            return false;
+        }
     }
 
     public void SetInventoryItems(List<InventorySaveData> invData)
     {
+        //print("Set Items Called");
         //Clear out inventory
         foreach(GameObject obj in characterInventorys)
         {

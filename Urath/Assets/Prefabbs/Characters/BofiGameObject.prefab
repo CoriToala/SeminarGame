@@ -141,3 +141,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::characterData
   who: Bofi
+  unit: {fileID: 1161958591954295276, guid: f992cd128e5dffd4783ba9921dc33b60, type: 3}
+  myObject: {fileID: 4059098849702856294}

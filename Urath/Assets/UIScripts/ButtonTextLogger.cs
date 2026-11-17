@@ -19,10 +19,19 @@ public class ButtonTextLogger : MonoBehaviour
     
     public void OnBattleButton()
     {
-        TextMeshProUGUI myText = GetComponentInChildren<TextMeshProUGUI>();
+        TextMeshProUGUI myText = transform.GetChild(0).GetComponent<TextMeshProUGUI>();
         string name = myText.text;
-        //Debug.Log(name);
-        battleHandler.ChosenAbilityName(name);
+
+        TextMeshProUGUI ppText = transform.GetChild(1).GetComponent<TextMeshProUGUI>();
+        string ppString = ppText.text;
+
+        if(int.TryParse(ppString, out int ppCost)){
+            battleHandler.ChosenAbilityName(name, ppCost);
+        }
+        else{
+            battleHandler.ChosenAbilityName(name, 0);
+            print("pp Cost not read");
+        }
     }
 
     public void OnDialogueButton()

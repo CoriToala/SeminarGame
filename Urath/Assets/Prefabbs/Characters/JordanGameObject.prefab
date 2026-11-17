@@ -141,3 +141,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::characterData
   who: Jordan
+  unit: {fileID: 8776169890762237247, guid: 9caf3c7f81cfc584ca23af9242c72886, type: 3}
+  myObject: {fileID: 276971282174796576}

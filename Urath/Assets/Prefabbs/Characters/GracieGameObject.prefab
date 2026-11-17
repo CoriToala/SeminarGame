@@ -141,3 +141,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::characterData
   who: Gracie
+  unit: {fileID: 2292012937720440499, guid: 25e5d2b017ed40a49aecfd93c1695143, type: 3}
+  myObject: {fileID: 5861532511229855890}

@@ -2,47 +2,56 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+using UnityEngine.Events;
 
 public class TabController : MonoBehaviour
 {
     [SerializeField] private List<Image> tabImages = new List<Image>();
-    [SerializeField] private Image tabImagePrefab;
+    [SerializeField] private GameObject tabImagePrefab;
+    [SerializeField] private Transform pagesParent;
     public List<GameObject> pages = new List<GameObject>();
     int character;
     
     public void updateTabs()
     {
+        int pageCount = pagesParent.childCount;
         //print("Called Update Tabs");
-        for(int i = 0; i < pages.Count; i++){
-            if(pages.Count > tabImages.Count){
-                //more pages then are tabs
-                tabImages.RemoveAt(tabImages.Count - 1);
-            }
-            if(pages.Count < tabImages.Count){
-                tabImages.Add(tabImagePrefab);
-                //more tabs then pages
-            }
+        for(int i = 0; i < pageCount; i++){
+            //print(i.ToString());
+            Transform child = pagesParent.GetChild(i);
+            GameObject page = child.gameObject;
+
+            GameObject tabObj = Instantiate(tabImagePrefab, transform);
+
+            TextMeshProUGUI invName = tabObj.GetComponentInChildren<TextMeshProUGUI>();
+            invName.text = page.name;
+
+            Image tabImage = tabObj.GetComponent<Image>();
+            tabImages.Add(tabImage);
         }
-        ActivateTab(0);
+
+        if(pages.Count == pageCount)
+            {
+                //print(pages.Count.ToString() + " " + pageCount.ToString());
+                //print("Only first tab set active");
+                ActivateTab(0);
+            }
     }
 
     public void ActivateTab(int tabNo)
     {
-        //print("Started at 0");
-        character = tabNo;
+        //print("Recieved number " + tabNo.ToString());
         for(int i = 0; i < pages.Count; i++)
         {
             pages[i].SetActive(false);
             tabImages[i].color = Color.grey;
         }
 
-        pages[character].SetActive(true);
-        tabImages[character].color = Color.white;
-    }
+        pages[tabNo].SetActive(true);
+        tabImages[tabNo].color = Color.white;
 
-    void Start()
-    {
-        ActivateTab(0);
+        character = tabNo;
     }
 
     public int GetPage()
