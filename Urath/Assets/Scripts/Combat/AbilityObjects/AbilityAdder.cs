@@ -9,7 +9,7 @@ public class AbilityAdder : MonoBehaviour
     [SerializeField] GameObject dialogueText;
     [SerializeField] List<Button> buttonList = new List<Button>();
     [SerializeField] GameObject btns;
-    GameObject newAbility;
+    Abilities newAbility;
     GameObject itemAbility;
     CharacterUnit person;
     BattleManager battleHandler;
@@ -22,7 +22,7 @@ public class AbilityAdder : MonoBehaviour
 
     }
     
-    public void displayAbilities(GameObject ability, List<string> names, GameObject item, CharacterUnit unit)
+    public void displayAbilities(Abilities ability, List<string> names, GameObject item, CharacterUnit unit)
     {
         newAbility = ability;
         itemAbility = item;

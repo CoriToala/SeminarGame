@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "name": "Urath",
     "maps": [
         {
@@ -18,7 +19,7 @@
                     "name": "Interact",
                     "type": "Button",
                     "id": "f8e14a78-b2d9-4282-8c4c-81789e46cdee",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -222,7 +223,7 @@
                     "name": "Menu",
                     "type": "Button",
                     "id": "159dfd7e-8dd8-4299-9785-b429168992e5",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -235,13 +236,22 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Stats",
+                    "type": "Button",
+                    "id": "f3458b28-ecf4-42ce-a749-3d41634b9534",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
                 {
                     "name": "",
                     "id": "92777635-ded4-4309-aacd-dd8cc4af9b70",
-                    "path": "<Keyboard>/tab",
+                    "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -257,6 +267,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Inventory",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "83b65a2d-0d3e-44f4-81f6-5c36ba84bf80",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Stats",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -23,15 +23,14 @@ public class AbilityController : MonoBehaviour
             {
                 if (statsHandler.characterUnits[i] != null){
                     CharacterUnit unit = statsHandler.characterUnits[i];
-                    foreach(GameObject ability in unit.blessings)
+                    foreach(Abilities ability in unit.blessings)
                     {
-                        Abilities abil = ability.GetComponent<Abilities>();
 
                         //abilData.Add(new AbilitySaveData { abilityID = abil.ID, whosSpell = i });
                         //Dean: In general you're not supposed to create Monobehaviour scripts or inherented scripts with new
                         //Instead AddComponent() should be used.
                         
-                        abilData.Add(new AbilitySaveData { abilityID = abil.ID, whosSpell = i});
+                        abilData.Add(new AbilitySaveData { abilityID = ability.ID, whosSpell = i});
                         //AbilitySaveData tempAbilityData = abilityList.GetComponent<AbilitySaveData>();
                         //tempAbilityData.abilityID = abil.ID;
                         //tempAbilityData.whosSpell = i;
@@ -72,7 +71,7 @@ public class AbilityController : MonoBehaviour
         //StartCoroutine(Wait());
             //print("Updated spells for " + data.whosSpell.ToString());
             CharacterUnit unit = statsHandler.characterUnits[data.whosSpell];
-            GameObject abilityPrefab = abilityDictionary.GetAbilityPrefab(data.abilityID);
+            Abilities abilityPrefab = abilityDictionary.GetAbilityPrefab(data.abilityID);
             if(abilityPrefab != null)
             {
                 //Debug.Log("Updated spells for " + data.whosSpell.ToString());

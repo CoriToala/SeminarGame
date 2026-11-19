@@ -113,9 +113,11 @@ public class inventoryController : MonoBehaviour
                 inv.name = character[i].who;
                 //print("added it to both tab manager and character inventories list");
             }
+
+
         if (i == howMany){
                     tabManager.updateTabs();
-                    //print("Returned True");
+                    print("Returned True");
                     return true;
                     //tabManager.updateTabNames();
                 }

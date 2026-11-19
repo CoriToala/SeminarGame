@@ -13,7 +13,7 @@ public class ItemPickUpUIController : MonoBehaviour
 
     [SerializeField] List<TextMeshProUGUI> buttonList = new List<TextMeshProUGUI>();
     [SerializeField] GameObject btns;
-    GameObject newAbility;
+    Abilities newAbility;
     GameObject itemAbility;
     CharacterUnit person;
     BattleManager battleHandler;
@@ -42,7 +42,9 @@ public class ItemPickUpUIController : MonoBehaviour
 
     private void Start()
     {
-        btns.SetActive(false);
+        if(btns != null){
+            btns.SetActive(false);
+        }
         battleHandler = Object.FindAnyObjectByType<BattleManager>();
     }
 
@@ -89,7 +91,7 @@ public class ItemPickUpUIController : MonoBehaviour
         PauseController.SetPause(false);
     }
 
-    public void displayAbilities(GameObject ability, List<string> names, GameObject item, CharacterUnit unit)
+    public void displayAbilities(Abilities ability, List<string> names, GameObject item, CharacterUnit unit)
     {
         newAbility = ability;
         itemAbility = item;

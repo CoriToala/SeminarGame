@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 
 public class BattleManager : MonoBehaviour
 {
-    private Unit currentEnemy;
+    //private Unit currentEnemy;
     [SerializeField] CharacterElementController characterElementHandler;
     [SerializeField] private battleSystem enemyController;
     [SerializeField] BattleUI battleUIHandler;
@@ -16,7 +16,7 @@ public class BattleManager : MonoBehaviour
     List<string> names = new List<string>();
     List<int> cost = new List<int>();
     public int partySize;
-    public int currentTurn;
+    private int currentTurn = -1;
 
     CharacterTurns characterManager;
 
@@ -73,8 +73,6 @@ public class BattleManager : MonoBehaviour
         enemyController.turnNumber = partySize;
 
         SetUp();
-
-        battleUIHandler = UnityEngine.Object.FindAnyObjectByType<BattleUI>();
         //battleUIHandler.ShowBattleArt(statsHandler.enemy, sprite, video);
         //SendStatData();
     }
@@ -83,21 +81,30 @@ public class BattleManager : MonoBehaviour
     public void EnemyAttacked(int action, string name, int whosHit)
     {
         string charName ="";
+        //print(action);
 
         bool alive = characterManager.CheckLife(statsHandler.characterUnits[whosHit]);
 
         if(!alive){
             //if the character that was chosen is dead, chose another character
             enemyController.random = 0;
-            enemyController.EnemyTurn(currentEnemy);
+            enemyController.EnemyTurn(statsHandler.enemy);
         }
         else{
-            statsHandler.characterUnits[whosHit].currentHP -= action;
+            bool canTakeDamage = statsHandler.characterUnits[whosHit].TakeDamage(action);
             charName = statsHandler.characterUnits[whosHit].unitName;
             CharacterUnit unit = statsHandler.characterUnits[whosHit];
-
+            print("whosHIT is " + whosHit);
             battleUIHandler.UpdateBattleHUD(whosHit, unit);
-            battleUIHandler.EnemyAction(name, charName);
+
+            if(canTakeDamage){
+                //true means player is now dead
+                battleUIHandler.EnemyKilledPlayer(name, charName);
+            }
+            if(!canTakeDamage){
+                //player lives
+                battleUIHandler.EnemyAction(name, charName);
+            }
         }
     }
 
@@ -119,9 +126,6 @@ public class BattleManager : MonoBehaviour
 
     public void EnemyActionCompleted()
     {
-        //tell ui manage who is picking a move
-        //tell character manager to initate player turns
-        currentTurn = 0;
         PlayerTurns();
         enemyController.random = 0;  
         Debug.Log("Enemy Action was completed");
@@ -138,10 +142,13 @@ public class BattleManager : MonoBehaviour
     
     public void PlayerTurns()
     {
-        if(currentTurn > partySize){
+        currentTurn += 1;
+
+        if(currentTurn == partySize){
             PlayerFinished();
             return;
         }
+
         battleUIHandler.ShowBattleInteractions();
         HudOverlay(currentTurn);
         bool commence = characterManager.CheckLife(statsHandler.characterUnits[currentTurn]);
@@ -150,6 +157,12 @@ public class BattleManager : MonoBehaviour
             StartCoroutine(Wait(1));
             battleUIHandler.UpdateAbilites(names, cost);
         }
+    }
+    
+    void Update()
+    {
+        print("current turn is " + currentTurn);
+        print("playerSize is " + partySize);
     }
 
     IEnumerator Wait(float time)
@@ -161,11 +174,10 @@ public class BattleManager : MonoBehaviour
     void MakeList(CharacterUnit unit)
     {
         //add list for ability pp ints
-        foreach (GameObject move in unit.blessings)
+        foreach (Abilities move in unit.blessings)
            {
-                Abilities action = move.GetComponent<Abilities>();
-                string ability = action.abilityName;
-                int abil = action.abilityCost;
+                string ability = move.abilityName;
+                int abil = move.abilityCost;
                 names.Add(ability);
                 cost.Add(abil);
                 //Debug.Log(ability);
@@ -185,8 +197,12 @@ public class BattleManager : MonoBehaviour
 
     public void PlayerFinished()
     {
-       //Debug.Log("Battle Manager told enemy controller to start enemy turn");
+        print("player finished");
         enemyController.EnemyTurn(statsHandler.enemy);
+        currentTurn = -1;
+        if(!battleUIHandler){
+            battleUIHandler = UnityEngine.Object.FindAnyObjectByType<BattleUI>();
+        }
     }
 
     public void TeamDied()
@@ -202,16 +218,16 @@ public class BattleManager : MonoBehaviour
         //called by ability button once pressed 
         CharacterUnit person = statsHandler.characterUnits[currentTurn];
 
-        //Set so if the ability cost is to great send a note to Battle UI to display text and show the inputs again
-        if(person.currentPP >= ppCost){
-            person.currentPP -= ppCost;
+        bool canUse = statsHandler.characterUnits[currentTurn].UseAbility(ppCost);
+
+        if(canUse){
             enemyController.random = 0;
             GetAbilityDmg(person, buttonName);
+            battleUIHandler.UpdateBattleHUD(currentTurn, statsHandler.characterUnits[currentTurn]);
         }
-        else{
-            //Action doesnt work
+        if(!canUse){
             battleUIHandler.HideMoves();
-            battleUIHandler.FailedAbility(buttonName);
+            battleUIHandler.FailedAbility(buttonName); //being called
         }
     }
     
@@ -222,25 +238,22 @@ public class BattleManager : MonoBehaviour
 
     void GetAbilityDmg(CharacterUnit unit, string ability)
     {
-        GameObject abilityObj = unit.blessings.Find(obj => obj.name == ability);
-        string unitName = unit.gameObject.name;
-        //GameObject abilityChild = Instantiate(abilityObj);
-       // Debug.Log("made children");
-        Abilities abil = abilityObj.GetComponent<Abilities>();
-        int damage = abil.leastDamage;
-        enemyController.MoveSelected(damage);
-        battleUIHandler.HideMoves();
-        battleUIHandler.HideBattleInteracitons();
-        battleUIHandler.DisplayDamage(ability, damage, unitName);
-        StartCoroutine(Waitforturntofinish());
-    }
 
-    IEnumerator Waitforturntofinish()
+        foreach(Abilities abil in unit.blessings){
+            if(abil.abilityName == ability){
+                int damage = abil.leastDamage;
+                enemyController.MoveSelected(damage);
+                battleUIHandler.HideMoves();
+                battleUIHandler.HideBattleInteracitons(); 
+                battleUIHandler.DisplayDamage(ability, damage, unit.unitName); //showing ability dmg
+            }
+        }
+    }
+    
+    public void NextPlayerTurn()
     {
-        currentTurn += 1;
-        yield return new WaitForSeconds(1f);
-        PlayerTurns();
-        //Debug.Log("next plyer turn started");
+        //print(currentTurn);
+        PlayerTurns(); 
     }
 
     public void EquipArmor(int defense, int who)
@@ -252,6 +265,7 @@ public class BattleManager : MonoBehaviour
 
     public void Heal(int healthGain, int who)
     {
+        print("Healed");
         CharacterUnit person = statsHandler.characterUnits[who];
         person.currentHP += healthGain;
         if (person.currentHP > person.maxHP)
@@ -262,7 +276,7 @@ public class BattleManager : MonoBehaviour
         //add defense to a character 
     }
 
-    public void AddAbility(GameObject newAbility, int who, GameObject abilityItem)
+    public void AddAbility(Abilities newAbility, int who, GameObject abilityItem)
     {
         CharacterUnit person = statsHandler.characterUnits[who];
         if (person.blessings.Count < 5){
@@ -271,7 +285,6 @@ public class BattleManager : MonoBehaviour
         }
 
         else{
-            
             dialogueBox.SetActive(true);
             MakeList(person);
             ItemPickUpUIController add = dialogueBox.GetComponent<ItemPickUpUIController>();
@@ -279,12 +292,15 @@ public class BattleManager : MonoBehaviour
         }
     }
 
-    public void ReplacePlayerAbility(string oldAbility, CharacterUnit unit, GameObject invItem, GameObject newAbility)
+    public void ReplacePlayerAbility(string oldAbility, CharacterUnit unit, GameObject invItem, Abilities newAbility)
     {
-        GameObject oldAbilObj = unit.blessings.Find(obj => obj.name == oldAbility);
-        unit.blessings.Remove(oldAbilObj);
-        unit.blessings.Add(newAbility);
-        Destroy(invItem);
+        foreach(Abilities abil in unit.blessings){
+            if(abil.abilityName == oldAbility){
+                unit.blessings.Remove(abil);
+                unit.blessings.Add(newAbility);
+                Destroy(invItem);
+            }
+        }
     }
 
     //create a script to start the enemies next turn and only do so if all players are not dead

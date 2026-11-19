@@ -8,6 +8,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 847180198794223659, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 847180198794223659, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 847180198794223659, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2126062400046199702}
+    - target: {fileID: 847180198794223659, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 847180198794223659, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnUse
+      objectReference: {fileID: 0}
+    - target: {fileID: 847180198794223659, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ItemActions, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 847180198794223659, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1183573841388831328, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
@@ -185,3 +213,14 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
+--- !u!114 &2126062400046199702 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 687211883725071294, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
+  m_PrefabInstance: {fileID: 1443471765397131304}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35ead34c4bfdff74087d776547438809, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

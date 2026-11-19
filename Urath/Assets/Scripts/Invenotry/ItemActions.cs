@@ -17,7 +17,7 @@ public class ItemActions : MonoBehaviour
     Item itemPrefab;
     BattleManager battleHandler;
     [SerializeField] Image equippedItem;
-    [SerializeField] GameObject newAb;
+    [SerializeField] Abilities newAb;
 
     void Start()
     {

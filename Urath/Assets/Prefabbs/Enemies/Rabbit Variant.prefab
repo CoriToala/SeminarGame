@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: -1940738496428130850, guid: 2f90eb840bd0cf4438d49759bc08d718, type: 3}
     - target: {fileID: 2302601906453751922, guid: 79fee4abb239ad44db7d0743748c6f80, type: 3}
       propertyPath: maxHP
-      value: 75
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 2302601906453751922, guid: 79fee4abb239ad44db7d0743748c6f80, type: 3}
       propertyPath: unitName
@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2302601906453751922, guid: 79fee4abb239ad44db7d0743748c6f80, type: 3}
       propertyPath: currentHP
-      value: 75
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 2302601906453751922, guid: 79fee4abb239ad44db7d0743748c6f80, type: 3}
       propertyPath: uniqueMessage

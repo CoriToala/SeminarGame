@@ -45,6 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   abilityName: Icicle
-  maxDamage: 10
+  maxDamage: 7
   leastDamage: 7
   statusEffects: None
+  abilityCost: 0
+  ID: 0

@@ -19,7 +19,7 @@ PrefabInstance:
     - target: {fileID: 687211883725071294, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
       propertyPath: newAb
       value: 
-      objectReference: {fileID: 7249640899051422093, guid: 914bf80cdd2517747b2ed4c6b8ad03a7, type: 3}
+      objectReference: {fileID: 5636760886492412554, guid: 914bf80cdd2517747b2ed4c6b8ad03a7, type: 3}
     - target: {fileID: 847180198794223659, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -255,6 +255,10 @@ PrefabInstance:
     - target: {fileID: 8986178228145988996, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
       propertyPath: m_text
       value: DUNCE HAT SCROLL
+      objectReference: {fileID: 0}
+    - target: {fileID: 8986178228145988996, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
+      propertyPath: m_fontSize
+      value: 10.6
       objectReference: {fileID: 0}
     - target: {fileID: 8986178228145988996, guid: fe14b34262a3a9245a0ba8d8a449a015, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'

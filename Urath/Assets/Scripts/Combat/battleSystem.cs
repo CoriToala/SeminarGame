@@ -5,8 +5,7 @@ using UnityEngine.UI;
 
 
 public class battleSystem : MonoBehaviour
-{
-    
+{    
     Unit enemyUnit;
 
     public int turnNumber;
@@ -39,13 +38,14 @@ public class battleSystem : MonoBehaviour
 
     public void EnemyTurn(Unit unit)
     {    
+       // print("Called Enemy Turn");
         enemyUnit = unit;
         string name = unit.ChosenAttackName();
         int attackDamage = unit.ChosenAttack();
 
         if(random == 0){
-            random = Random.Range(1, turnNumber + 1);
-            Debug.Log("Enemy Controller Picked a Random Attack");
+            random = Random.Range(0, turnNumber);
+            //Debug.Log("Enemy Controller Picked a Random Attack");
             battleHandler.EnemyAttacked(attackDamage, name, random);
             unit.ResetRandom();
         }

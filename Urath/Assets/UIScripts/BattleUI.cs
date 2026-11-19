@@ -9,11 +9,10 @@ using UnityEngine.Video;
 
 public class BattleUI : MonoBehaviour
 {
-
+    [SerializeField] private DialogueController dialogueHandler;
+    [SerializeField] private Button dialogueBtn;
     [HideInInspector] public Unit enemy;
-    [SerializeField] private TextMeshProUGUI dialogueText;
     [SerializeField] private Image enemyImage;
-    [SerializeField] private Image background;
 
     [SerializeField] private GameObject abilityInputsParent;
     [SerializeField] private GameObject abilityBtnPrefab;
@@ -24,6 +23,7 @@ public class BattleUI : MonoBehaviour
     [SerializeField] private GameObject hudPrefab;
     [SerializeField] private GameObject battleHudParent;
     [SerializeField]private BattleBackground backgroundHandler;
+    private bool isTyping;
 
 
     [SerializeField] BattleManager battleHandler;
@@ -38,6 +38,9 @@ public class BattleUI : MonoBehaviour
 
         battleHandler = UnityEngine.Object.FindAnyObjectByType<BattleManager>();
         statsHandler = UnityEngine.Object.FindAnyObjectByType<StatsManager>();
+        
+        dialogueHandler.ShowDialogueUI(true);
+
         //backgroundHandler = UnityEngine.Object.FindAnyObjectByType<BattleBackground>();
         ShowBattleArt();
     }
@@ -106,44 +109,66 @@ public class BattleUI : MonoBehaviour
        yield return new WaitForSeconds(1f);
        battleHandler.PlayerFinished();
        random = 0;
+       //print("Battle Handler Player Finished Called");
+    }
+
+    void CommenceBattle()
+    {
+        dialogueBtn.onClick.RemoveListener(CommenceBattle);
+        //print("Battle Handler Player Finished Called");
+        battleHandler.PlayerFinished();
+        random = 0;
     }
 
     void StartText()
     {
+        //print("Start Text Called");
         string opt1 = "A wild " + statsHandler.enemy.unitName + " appeared!";
         string opt2 = statsHandler.enemy.uniqueMessage;
         if(random == 0){
             random = UnityEngine.Random.Range(1, 3);
             if(random == 1){
-                dialogueText.text = opt1;
+                StartCoroutine(TypeLine(opt1));
+                //print(opt1);
             }
             else{
-                dialogueText.text = opt2;
+                StartCoroutine(TypeLine(opt2));
+                //print(opt2);
             }
         }
-        StartCoroutine(MovetoCombat());
+
+        dialogueBtn.onClick.AddListener(CommenceBattle);
+
+        //StartCoroutine(MovetoCombat());
     }
 
     public void FailedAbility(string name)
     {
-        dialogueText.text = "You dont have enough Power Points to use " + name;
+        StartCoroutine(TypeLine("You dont have enough Power Points to use " + name));
     }
 
     public void DisplayDamage(string abilName, int damage, string charName)
     {
-        dialogueText.text = charName + " used " + abilName + " doing " + damage.ToString() + " damage  to " + enemy.gameObject.name;
+        StartCoroutine(TypeLine(charName + " used " + abilName + " doing " + damage.ToString() + " damage  to " + enemy.unitName));
+        dialogueBtn.onClick.AddListener(PlayerTurn);
+    }
+
+    void PlayerTurn()
+    {
+        dialogueBtn.onClick.RemoveListener(PlayerTurn);
+        battleHandler.NextPlayerTurn();
     }
 
     public void YouWon()
     {
-        dialogueText.text = "CONGRATULATIONS!";
-        HideBattleUI();
+        StartCoroutine(TypeLine("CONGRATULATIONS"));
+       // HideBattleUI();
     }
 
     public void YouLost()
     {
-        dialogueText.text = "You Lost. Better luck next time.";
-        HideBattleUI();
+        StartCoroutine(TypeLine("You Lost. Better luck next time."));
+        //HideBattleUI();
     }
 
     IEnumerator WaitToDoPlayerAction()
@@ -152,11 +177,24 @@ public class BattleUI : MonoBehaviour
         battleHandler.EnemyActionCompleted();
 
     }
+    
+    public void EnemyKilledPlayer(string attackUsed, string name)
+    {
+        StartCoroutine(TypeLine(enemy.unitName + " killed " + name + " using an " + attackUsed));
+        dialogueBtn.onClick.AddListener(EnemyFought);
+    }
+
+    void EnemyFought()
+    {
+        dialogueBtn.onClick.RemoveListener(EnemyFought);
+        battleHandler.EnemyActionCompleted();
+    }
 
     public void EnemyAction(string attackUsed, string name)
     {
-        dialogueText.text = enemy.unitName + " attacks " + name + " using an " + attackUsed;
-        StartCoroutine(WaitToDoPlayerAction());
+        StartCoroutine(TypeLine(enemy.unitName + " attacks " + name + " using an " + attackUsed));
+        dialogueBtn.onClick.AddListener(EnemyFought);
+        //StartCoroutine(WaitToDoPlayerAction());
     }
 
     public void UpdateAbilites(List<string> movesNames, List<int> moveCost) 
@@ -195,8 +233,22 @@ public class BattleUI : MonoBehaviour
 
     public void OnRunButton()
     {
-        dialogueText.text = "you ran away like a coward";
-        battleHandler.RanFromBattle();
-        HideBattleUI();
+        StartCoroutine(TypeLine("You ran away like a coward"));
+        //battleHandler.RanFromBattle();
+        //HideBattleUI();
+    }
+
+    IEnumerator TypeLine(string line)
+    {
+        //print(line);
+        isTyping = true;
+        dialogueHandler.SetDialogueText("");
+
+        foreach(char letter in line){
+            dialogueHandler.SetDialogueText(dialogueHandler.dialogueText.text += letter);
+            yield return new WaitForSeconds(0.04f);
+        }
+
+        isTyping = false;
     }
 }

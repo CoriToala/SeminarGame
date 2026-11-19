@@ -5,11 +5,11 @@ using UnityEngine;
 public class AbilityDictionary : MonoBehaviour
 {
     public List<Abilities> abilityPrefabs;
-    private Dictionary<int, GameObject> abilityDictionary;
+    private Dictionary<int, Abilities> abilityDictionary;
 
     void Awake()
     {
-        abilityDictionary = new Dictionary<int, GameObject>();
+        abilityDictionary = new Dictionary<int, Abilities>();
         
         //auto increments
         for(int i = 0; i < abilityPrefabs.Count; i++)
@@ -23,13 +23,13 @@ public class AbilityDictionary : MonoBehaviour
 
         foreach(Abilities ability in abilityPrefabs)
         {
-            abilityDictionary[ability.ID] = ability.gameObject;
+            abilityDictionary[ability.ID] = ability;
         }
     }
 
-    public GameObject GetAbilityPrefab(int abilityID)
+    public Abilities GetAbilityPrefab(int abilityID)
     {
-        abilityDictionary.TryGetValue(abilityID, out GameObject prefab);
+        abilityDictionary.TryGetValue(abilityID, out Abilities prefab);
         if(prefab == null)
         {
             //Debug.Log($"Ability with ID {abilityID} not found in dictionary");
