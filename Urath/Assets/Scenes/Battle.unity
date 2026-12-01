@@ -532,6 +532,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8891575200622676345, guid: f8eb95bbc4e76b9459b3e6c86931fcf2, type: 3}
   m_PrefabInstance: {fileID: 1664243473}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1664243476 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1567491186797633276, guid: f8eb95bbc4e76b9459b3e6c86931fcf2, type: 3}
+  m_PrefabInstance: {fileID: 1664243473}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c138893b238d59419ffc996195bf1fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1664243477 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3738443418710399807, guid: f8eb95bbc4e76b9459b3e6c86931fcf2, type: 3}
@@ -643,7 +654,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1678302535}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1664243476}
+        m_TargetAssemblyTypeName: BattleUI, Assembly-CSharp
+        m_MethodName: StopAllCoroutines
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1678302535
 MonoBehaviour:
   m_ObjectHideFlags: 0

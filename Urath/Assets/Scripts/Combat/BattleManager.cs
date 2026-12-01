@@ -10,7 +10,7 @@ public class BattleManager : MonoBehaviour
     //private Unit currentEnemy;
     [SerializeField] CharacterElementController characterElementHandler;
     [SerializeField] private battleSystem enemyController;
-    [SerializeField] BattleUI battleUIHandler;
+    public BattleUI battleUIHandler;
     StatsManager statsHandler;
     [SerializeField] GameObject dialogueBox;
     List<string> names = new List<string>();
@@ -94,7 +94,7 @@ public class BattleManager : MonoBehaviour
             bool canTakeDamage = statsHandler.characterUnits[whosHit].TakeDamage(action);
             charName = statsHandler.characterUnits[whosHit].unitName;
             CharacterUnit unit = statsHandler.characterUnits[whosHit];
-            print("whosHIT is " + whosHit);
+            //print("whosHIT is " + whosHit);
             battleUIHandler.UpdateBattleHUD(whosHit, unit);
 
             if(canTakeDamage){
@@ -111,9 +111,6 @@ public class BattleManager : MonoBehaviour
     public void EnemyDied()
     {
         battleUIHandler.YouWon();
-        //StartCoroutine(Wait(1));
-        battleUIHandler.HideBattleUI();
-        PauseController.SetPause(false);
         //later will tell characterManager to update each unit and calculate additions;
     }
 
@@ -143,6 +140,7 @@ public class BattleManager : MonoBehaviour
     public void PlayerTurns()
     {
         currentTurn += 1;
+        HudOverlay(currentTurn);
 
         if(currentTurn == partySize){
             PlayerFinished();
@@ -150,7 +148,6 @@ public class BattleManager : MonoBehaviour
         }
 
         battleUIHandler.ShowBattleInteractions();
-        HudOverlay(currentTurn);
         bool commence = characterManager.CheckLife(statsHandler.characterUnits[currentTurn]);
         if(commence){
             MakeList(statsHandler.characterUnits[currentTurn]);
@@ -161,8 +158,8 @@ public class BattleManager : MonoBehaviour
     
     void Update()
     {
-        print("current turn is " + currentTurn);
-        print("playerSize is " + partySize);
+        //print("current turn is " + currentTurn);
+        //print("playerSize is " + partySize);
     }
 
     IEnumerator Wait(float time)
@@ -197,12 +194,9 @@ public class BattleManager : MonoBehaviour
 
     public void PlayerFinished()
     {
-        print("player finished");
+        //print("player finished");
         enemyController.EnemyTurn(statsHandler.enemy);
         currentTurn = -1;
-        if(!battleUIHandler){
-            battleUIHandler = UnityEngine.Object.FindAnyObjectByType<BattleUI>();
-        }
     }
 
     public void TeamDied()
@@ -223,7 +217,7 @@ public class BattleManager : MonoBehaviour
         if(canUse){
             enemyController.random = 0;
             GetAbilityDmg(person, buttonName);
-            battleUIHandler.UpdateBattleHUD(currentTurn, statsHandler.characterUnits[currentTurn]);
+            battleUIHandler.UpdatePP(currentTurn, statsHandler.characterUnits[currentTurn]);
         }
         if(!canUse){
             battleUIHandler.HideMoves();

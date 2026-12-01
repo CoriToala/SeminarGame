@@ -27,10 +27,11 @@ public class ButtonTextLogger : MonoBehaviour
 
         if(int.TryParse(ppString, out int ppCost)){
             battleHandler.ChosenAbilityName(name, ppCost);
+            print(name);
+            print(ppCost);
         }
         else{
             battleHandler.ChosenAbilityName(name, 0);
-            print("pp Cost not read");
         }
     }
 

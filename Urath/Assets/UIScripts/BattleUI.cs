@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 using System;
 using TMPro;
 using UnityEngine.Video;
+using UnityEngine.SceneManagement;
 
 public class BattleUI : MonoBehaviour
 {
@@ -37,6 +38,7 @@ public class BattleUI : MonoBehaviour
         abilityInputsParent.SetActive(false);
 
         battleHandler = UnityEngine.Object.FindAnyObjectByType<BattleManager>();
+        battleHandler.battleUIHandler = this;
         statsHandler = UnityEngine.Object.FindAnyObjectByType<StatsManager>();
         
         dialogueHandler.ShowDialogueUI(true);
@@ -147,6 +149,11 @@ public class BattleUI : MonoBehaviour
         StartCoroutine(TypeLine("You dont have enough Power Points to use " + name));
     }
 
+    public void UpdatePP(int which, CharacterUnit unit)
+    {
+        currentHuds[which].SetPP(unit.currentPP);
+    }
+
     public void DisplayDamage(string abilName, int damage, string charName)
     {
         StartCoroutine(TypeLine(charName + " used " + abilName + " doing " + damage.ToString() + " damage  to " + enemy.unitName));
@@ -155,6 +162,7 @@ public class BattleUI : MonoBehaviour
 
     void PlayerTurn()
     {
+        print("playerturn");
         dialogueBtn.onClick.RemoveListener(PlayerTurn);
         battleHandler.NextPlayerTurn();
     }
@@ -162,7 +170,14 @@ public class BattleUI : MonoBehaviour
     public void YouWon()
     {
         StartCoroutine(TypeLine("CONGRATULATIONS"));
+        dialogueBtn.onClick.AddListener(ReturnToScene);
        // HideBattleUI();
+    }
+
+    void ReturnToScene()
+    {
+        dialogueBtn.onClick.RemoveListener(ReturnToScene);
+        SceneManager.LoadScene(0);
     }
 
     public void YouLost()

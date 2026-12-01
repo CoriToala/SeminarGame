@@ -13,6 +13,10 @@ PrefabInstance:
       value: YOYO Variant
       objectReference: {fileID: 0}
     - target: {fileID: 3221047864690389441, guid: 5127b2b39211f4a44915926ba844f45d, type: 3}
+      propertyPath: ID
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3221047864690389441, guid: 5127b2b39211f4a44915926ba844f45d, type: 3}
       propertyPath: maxDamage
       value: 20
       objectReference: {fileID: 0}
